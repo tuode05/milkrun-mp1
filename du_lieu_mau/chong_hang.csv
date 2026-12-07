@@ -1,0 +1,10 @@
+﻿kien_duoi,kien_tren,cho_phep,dieu_kien
+Pallet,Pallet,1,Đáy kiện trên nằm gọn trong đáy kiện dưới
+Pallet,Module,0,
+Pallet,Dolly,0,
+Module,Pallet,1,Hai kiện cùng kích thước đáy
+Module,Module,1,Hai kiện cùng kích thước đáy
+Module,Dolly,0,
+Dolly,Pallet,0,
+Dolly,Module,0,
+Dolly,Dolly,1,Hai kiện cùng kích thước đáy

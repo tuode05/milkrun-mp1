@@ -1,0 +1,5 @@
+﻿ten,gia_tri,don_vi,co_so
+Mã nút nhà máy,P,,giả lập
+Số điểm dừng tối đa K_max (giá trị chuẩn),3,điểm,giả lập
+Quãng vòng thêm tối đa Δ (giá trị chuẩn),30,km,giả lập
+Thời gian chuyến tối đa T_max (giá trị chuẩn),300,phút,giả lập
