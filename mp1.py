@@ -14,6 +14,7 @@ def ton_trong_ong(dl, E, i, f):
 
 
 def ke_hoach_hien_tai(kho):
+    """Kế hoạch S0 dưới dạng [(tuyến, số lượt/ngày)]."""
     return [(r, r.x0) for r in kho.values() if r.hien_tai and r.x0]
 
 
@@ -77,6 +78,7 @@ def giai(dl, E, kho, F, kich_ban="S3", eps=0.0, B=None, gioi_han_giay=60):
                             np.array([highspy.HighsVarType.kInteger] * n))
 
     def them_rang_buoc(duoi, tren, cot, he):
+        """Thêm ràng buộc duoi <= tổng he[k] * biến cot[k] <= tren."""
         h.addRow(duoi, tren, len(cot), np.array(cot, np.int32), np.array(he, float))
 
     inf = highspy.kHighsInf

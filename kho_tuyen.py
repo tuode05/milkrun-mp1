@@ -9,6 +9,7 @@ class Tuyen:
     """Tuyến r = (S, phi): tập NCC và nhãn tần suất của từng NCC. c là cước cả kỳ."""
 
     def __init__(self, S, phi, cac_ngay, hien_tai=False):
+        """cac_ngay là kết quả E(r, d) của từng ngày; hien_tai đánh dấu tuyến của kế hoạch S0."""
         self.S = tuple(sorted(S))
         self.phi = dict(phi)
         self.cac_ngay = cac_ngay
@@ -18,9 +19,11 @@ class Tuyen:
 
     @property
     def khoa(self):
+        """Khoá duy nhất của tuyến: (tập NCC, nhãn tần suất theo thứ tự NCC)."""
         return self.S, tuple(self.phi[i] for i in self.S)
 
     def __repr__(self):
+        """In tuyến dạng {A(2),B(1)}."""
         return "{" + ",".join(f"{i}({self.phi[i]})" for i in self.S) + "}"
 
 

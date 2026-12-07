@@ -9,6 +9,7 @@ from du_lieu import EPS
 
 
 def loai_goc(k):
+    """Loại kiện gốc (Pallet, Module, Dolly), bỏ phần ghi cỡ khung."""
     # dữ liệu thật ghi kèm cỡ khung sau dấu |, ví dụ "Dolly|1800x1100x1300"
     return k.split("|")[0]
 
@@ -17,11 +18,13 @@ class XepSan:
     """Algorithm 2: xếp các lượt hàng của một chuyến lên sàn xe, trả về chiều dài sàn cần dùng L_req."""
 
     def __init__(self, dl):
+        """Hai bộ nhớ đệm: cột đã chồng của từng NCC và kết quả xếp của từng chuyến."""
         self.dl = dl
         self._cot = {}
         self._kq = {}
 
     def chong_duoc(self, i, duoi, tren):
+        """Kiện tren có đặt được lên kiện duoi không: theo bảng chồng hàng, chiều cao thùng và đáy kiện."""
         dl = self.dl
         if not dl.chong.get((loai_goc(duoi), loai_goc(tren)), False):
             return False
@@ -82,6 +85,7 @@ class XepSan:
         return huong
 
     def dai_khi_dung_rieng(self, day):
+        """Chiều dài dọc xe khi cột đứng một mình một hàng, xoay cho ngắn nhất nếu được."""
         l, w = day
         return w if l <= self.dl.rong + EPS else l
 
@@ -113,6 +117,7 @@ class XepSan:
         # Bước 3: ghép cột thành hàng, mỗi hàng một hoặc hai cột
         hang = []  # [chiều dài, cột còn đứng một mình hoặc None]
         for i, dem in cac_luot:
+            # Bước 2: chồng kiện của từng NCC thành cột (hàm chong_cot)
             cot = sorted(self.chong_cot(i, dem), key=lambda c: -self.dai_khi_dung_rieng(c[0]))
 
             # hàng cuối của NCC trước còn một cột: ghép với cột của NCC này nếu tiết kiệm được
@@ -149,6 +154,7 @@ class DanhGia:
     """Algorithm 1: E(r, d) tính cước một lượt của tuyến r vào ngày d."""
 
     def __init__(self, dl):
+        """Bộ nhớ đệm để mỗi gói, gói đại diện và thứ tự ghé chỉ tính một lần."""
         self.dl = dl
         self.xs = XepSan(dl)
         self._goi = {}
@@ -229,7 +235,10 @@ class DanhGia:
         if not co_hang:
             return {"cuoc": 0.0, "km": 0.0, "xe": "", "L_req": 0.0, "phut": 0.0}
 
+        # quãng đường theo thứ tự ghé chuẩn, bỏ qua NCC không có hàng trong ngày
         km, phut_chay, so_diem = self.km_phut(co_hang)
+
+        # mỗi NCC lên xe bằng gói đại diện, rồi xếp sàn cả chuyến
         cac_luot = tuple((i, self.goi_dai_dien(i, phi[i], d)) for i in co_hang)
         phut_xep_do = sum(2 * n * dl.phut_xep_do[loai_goc(k)] for _, dem in cac_luot for k, n in dem)
         kq = self.xs.xep(cac_luot)
@@ -237,6 +246,7 @@ class DanhGia:
             return None
         L_req, dai_hang = kq
 
+        # chọn xe rẻ nhất xếp vừa và tính cước theo (10)
         xe = self.chon_xe(L_req, km, so_diem)
         if xe is not None:
             return {"cuoc": dl.cuoc(xe, km, so_diem), "km": km, "xe": xe, "L_req": L_req,

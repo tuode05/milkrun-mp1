@@ -16,7 +16,10 @@ CAC_EPS = [-0.10, -0.05, 0.0, 0.05, 0.10]
 
 
 class BaiToan:
+    """Một bài toán đã dựng sẵn: dữ liệu, hàm đánh giá, tập tần suất, kho tuyến và kế hoạch hiện tại."""
+
     def __init__(self, thu_muc=THU_MUC, K_max=3, Delta=30, T_max=300, chong_hang=True):
+        """Dựng bài toán với bộ tham số lọc; chong_hang=False dùng cho thí nghiệm E4."""
         self.dl = DuLieu(thu_muc)
         if not chong_hang:
             self.dl.chong = {k: False for k in self.dl.chong}
@@ -27,9 +30,11 @@ class BaiToan:
         self.Z0 = sum(r.c * x for r, x in self.kh0)
 
     def giai(self, kich_ban="S3", eps=0.0, B=None):
+        """Giải MP-1 cho một kịch bản, một mức ε và một ngân sách B."""
         return giai(self.dl, self.E, self.kho, self.F, kich_ban, eps, B)
 
     def mo_ta(self, kq):
+        """Rút lời giải về dạng dễ đọc: cước, tần suất, các tuyến, tỉ lệ tồn và NCC bị thay đổi."""
         if kq is None:
             return None
         return {"Z": round(kq["Z"], 2),
@@ -40,6 +45,7 @@ class BaiToan:
 
 
 def main():
+    """Chạy E1-E4, so từng lời giải MIP với vét cạn, in tóm tắt và ghi ket_qua.json."""
     bat_dau = time.time()
     bt = BaiToan()
     print(f"Kho tuyến: {len(bt.kho)} tuyến, loại: {dict(bt.loai)}")
@@ -49,6 +55,7 @@ def main():
     kiem = []
 
     def giai_va_kiem(kb, eps=0.0, B=None):
+        """Giải bằng MIP, giải lại bằng vét cạn và ghi lại hai kết quả có khớp không."""
         kq = bt.giai(kb, eps, B)
         z_mip = None if kq is None else kq["Z"]
         z_vc = vet_can(bt.dl, bt.E, bt.kho, ds[kb], eps, B)

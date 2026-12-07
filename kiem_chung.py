@@ -19,6 +19,7 @@ def moi_ke_hoach(dl, kho, F, kich_ban):
             ung_vien = [r for r in ung_vien if len(set(r.phi.values())) == 1]
 
         def duyet(j, con_thieu, da_chon):
+            """Duyệt đệ quy: với tuyến thứ j, thử mọi số lượt còn chở được, đến khi mọi NCC đủ lượt."""
             if all(v == 0 for v in con_thieu.values()):
                 ds.append((tan_suat, list(da_chon)))
                 return

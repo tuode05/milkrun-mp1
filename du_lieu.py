@@ -8,11 +8,13 @@ EPS = 1e-9
 
 
 def doc_bang(thu_muc, ten):
+    """Đọc một file CSV thành danh sách dòng (dict theo tên cột)."""
     with open(os.path.join(thu_muc, ten + ".csv"), encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
 def doc_ma_tran(thu_muc, ten):
+    """Đọc ma trận khoảng cách hoặc thời gian thành dict (từ, đến) -> giá trị."""
     with open(os.path.join(thu_muc, ten + ".csv"), encoding="utf-8-sig") as f:
         dong = list(csv.reader(f))
     cot = dong[0][1:]
@@ -20,7 +22,10 @@ def doc_ma_tran(thu_muc, ten):
 
 
 class DuLieu:
+    """Toàn bộ dữ liệu đầu vào của bài toán, đọc từ một thư mục CSV."""
+
     def __init__(self, thu_muc):
+        """Đọc lần lượt: NCC, ngày, tham số, kiện, nhu cầu, xe, cước, quy tắc chồng, ma trận, kế hoạch hiện tại."""
         ncc = {r["ma_ncc"]: r for r in doc_bang(thu_muc, "ncc")}
         self.I = sorted(ncc)
         self.nut = {i: ncc[i]["ma_nut"] for i in self.I}
@@ -67,6 +72,7 @@ class DuLieu:
             self.chuyen_hien_tai[r["ma_chuyen"]].append(r["ma_ncc"])
 
     def don_gia(self, xe, km):
+        """Đơn giá theo km của xe, lấy theo bậc chứa tổng quãng đường chuyến."""
         for tu, den, gia in self.bac_gia[xe]:
             if tu < km <= den or (km == 0 and tu == 0):
                 return gia
@@ -77,4 +83,5 @@ class DuLieu:
         return self.don_gia(xe, km) * km + self.phi_dung[xe] * so_diem
 
     def the_tich(self, i, dem):
+        """Tổng thể tích của một gói hàng của NCC i."""
         return sum(n * math.prod(self.kich_thuoc[(i, k)]) for k, n in dem)
