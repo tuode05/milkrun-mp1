@@ -1,9 +1,9 @@
 # Lập kế hoạch milk-run theo nguyên tắc tần suất tổng quát (MP-1)
 
-Mã nguồn đi kèm đồ án thiết kế "Lập kế hoạch milk-run tháng đồng thời chọn tần suất, gom tuyến và loại xe tại một nhà máy lắp ráp ô tô" (Hoàng Minh Tú, Lê Nam Phong, Trường Đại học Bách khoa – ĐHQG-HCM, 2026).
+Mã nguồn đi kèm đồ án thiết kế "Lập kế hoạch milk-run tháng đồng thời chọn tần suất, gom tuyến và loại xe tại một nhà máy lắp ráp ô tô".
 Mô hình chọn đồng thời nhóm nhà cung cấp, tần suất thu gom và loại xe, có giới hạn tồn kho và giới hạn số nhà cung cấp phải thay đổi kế hoạch.
 
-Dữ liệu trong `du_lieu_mau/` là bộ số giả lập 4 nhà cung cấp, 3 ngày, dùng trong mục 4.9 và Chương 5. Không có dữ liệu của doanh nghiệp.
+Dữ liệu trong `du_lieu_mau/` là bộ số giả lập 4 nhà cung cấp, 3 ngày, dùng trong mục 4.9 và Chương 5.
 
 ## Cấu trúc
 
@@ -16,25 +16,12 @@ Dữ liệu trong `du_lieu_mau/` là bộ số giả lập 4 nhà cung cấp, 3 
 | `kiem_chung.py` | Vét cạn để kiểm MIP, kiểm Mệnh đề 4.1 | 4.9.4, Phụ lục B |
 | `chay.py` | Chạy thí nghiệm E1–E4, ghi `ket_qua.json` | Chương 5 |
 
-Thứ tự đọc gợi ý: `danh_gia.py` → `kho_tuyen.py` → `mp1.py` → `chay.py`.
 
 ## Chạy
-
 Cần Python 3.10 trở lên.
-
 ```
 pip install -r requirements.txt
 python chay.py
-```
-
-Khoảng một phút. Kết quả cần ra:
-
-```
-Kho tuyến: 362 tuyến
-S0 (kế hoạch hiện tại): 4488
-E1: S1 4488, S2 3630, S3 3582, S3-CFR 4080
-Mệnh đề 4.1: 75182 kế hoạch, 0 sai
-MIP khớp vét cạn: 30/30
 ```
 
 ## Dữ liệu đầu vào (`du_lieu_mau/`)
